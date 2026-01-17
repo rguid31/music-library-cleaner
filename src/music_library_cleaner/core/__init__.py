@@ -1,0 +1,1 @@
+"""Core functionality modules for music library processing."""
