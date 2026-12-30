@@ -2,6 +2,20 @@
 
 A Python tool for organizing and cleaning music libraries with metadata normalization and optional YouTube enrichment.
 
+## Recovering a missing rule from existing data
+
+I reverse-engineered the naming conventions in my own collection to answer a migration question. When a tag is missing, what can the path tell us?
+
+Take the fictional path `River Trio/Live/03-Delta.mp3`. The file suggests track 3, title “Delta,” album “Live” and artist “River Trio.” During the merge, an existing title such as “Delta (Live)” takes precedence. The path is a fallback. If the folder convention is wrong, review the proposed values before applying them.
+
+| Check | Expected behavior |
+| --- | --- |
+| Title missing | Infer “Delta” from the filename. |
+| Title already populated | Keep the stored title at the merge step. |
+| Preview with `--verbose-report` | Review before and after fields and errors in the JSON report. The preview writes the report without copying MP3s. |
+
+[Read the merge rules](src/music_library_cleaner/core/metadata.py#L147-L187) · [Inspect the copy and report logic](src/music_library_cleaner/cli.py#L98-L135) · [See my migration case study](https://ryanguidry.com/work/music-library-cleaner)
+
 ## Features
 
 - **Clean Organization**: Copies MP3s from source to destination with clean folder structure
@@ -14,7 +28,7 @@ A Python tool for organizing and cleaning music libraries with metadata normaliz
 
 ### From Source
 ```bash
-git clone https://github.com/yourusername/music-library-cleaner.git
+git clone https://github.com/rguid31/music-library-cleaner.git
 cd music-library-cleaner
 pip install -e .
 ```
@@ -107,7 +121,7 @@ music-library-cleaner /path/to/music --dest /path/to/clean --limit 10 --verbose-
 
 ### Setup
 ```bash
-git clone https://github.com/yourusername/music-library-cleaner.git
+git clone https://github.com/rguid31/music-library-cleaner.git
 cd music-library-cleaner
 pip install -e ".[dev]"
 ```
